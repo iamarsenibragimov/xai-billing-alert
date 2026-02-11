@@ -1,0 +1,22 @@
+FROM node:22-alpine AS builder
+
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY tsconfig.json ./
+COPY src/ ./src/
+RUN npx tsc
+
+FROM node:22-alpine
+
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
+COPY --from=builder /app/dist ./dist
+
+RUN mkdir -p /app/data
+VOLUME /app/data
+
+ENV DATA_DIR=/app/data
+
+CMD ["node", "dist/index.js"]
