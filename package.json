@@ -1,25 +1,48 @@
 {
   "name": "xai-billing-alert",
   "version": "1.0.0",
-  "description": "Telegram bot that monitors your x.ai prepaid credit balance and alerts you when it's running low",
+  "description": "Telegram bot that monitors your x.ai (Grok API) prepaid credit balance and alerts you when it's running low",
   "type": "module",
+  "bin": {
+    "xai-billing-alert": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    ".env.example"
+  ],
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
-    "start": "node dist/index.js"
+    "start": "node dist/index.js",
+    "prepublishOnly": "npm run build"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iamarsenibragimov/xai-billing-alert.git"
+  },
+  "homepage": "https://github.com/iamarsenibragimov/xai-billing-alert#readme",
+  "bugs": {
+    "url": "https://github.com/iamarsenibragimov/xai-billing-alert/issues"
+  },
+  "author": "Arsen Ibragimov",
   "engines": {
     "node": ">=18.0.0"
   },
   "keywords": [
     "xai",
+    "x-ai",
     "grok",
+    "grok-api",
     "billing",
     "balance",
+    "credits",
     "telegram",
-    "bot",
+    "telegram-bot",
     "alert",
-    "monitor"
+    "monitor",
+    "notifications"
   ],
   "license": "MIT",
   "dependencies": {
